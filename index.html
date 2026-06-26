@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>زيارة عاشوراء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#160d09;
+    --bg-soft:#1f140d;
+    --card:#241509;
+    --card-edge:#3a2511;
+    --gold:#c9a35c;
+    --gold-bright:#e3c585;
+    --cream:#ecdfc4;
+    --cream-dim:#cdbb95;
+    --maroon:#7a1f1f;
+    --maroon-bright:#a8332f;
+    --shadow:rgba(0,0,0,0.55);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(201,163,92,0.10), transparent 60%),
+      var(--bg);
+    color:var(--cream);
+    font-family:"Noto Naskh Arabic", serif;
+    line-height:2;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:linear-gradient(to bottom, rgba(22,13,9,0.97), rgba(22,13,9,0.88));
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--card-edge);
+  }
+  .topbar-inner{
+    max-width:760px;
+    margin:0 auto;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:"Aref Ruqaa", serif;
+    color:var(--gold-bright);
+    font-size:20px;
+  }
+  .brand .lantern{
+    width:22px; height:22px;
+    flex-shrink:0;
+  }
+  .nav-pills{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .nav-pills::-webkit-scrollbar{ display:none; }
+  .nav-pills a{
+    flex-shrink:0;
+    font-size:13px;
+    color:var(--cream-dim);
+    text-decoration:none;
+    padding:6px 12px;
+    border:1px solid var(--card-edge);
+    border-radius:999px;
+    white-space:nowrap;
+    transition:all .2s ease;
+  }
+  .nav-pills a:hover, .nav-pills a:focus-visible{
+    color:var(--gold-bright);
+    border-color:var(--gold);
+    outline:none;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:760px;
+    margin:0 auto;
+    padding:56px 24px 36px;
+    text-align:center;
+    position:relative;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:140px; height:140px;
+    background:radial-gradient(circle, rgba(201,163,92,0.22), transparent 70%);
+    filter:blur(4px);
+    pointer-events:none;
+  }
+  .hero .eyebrow{
+    font-size:13px;
+    letter-spacing:2px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+    font-family:"Noto Naskh Arabic", serif;
+  }
+  .hero h1{
+    font-family:"Aref Ruqaa", serif;
+    font-weight:700;
+    font-size:clamp(40px, 8vw, 64px);
+    margin:0 0 10px;
+    color:var(--gold-bright);
+    text-shadow:0 2px 18px rgba(201,163,92,0.25);
+  }
+  .hero .sub{
+    color:var(--cream-dim);
+    font-size:17px;
+    max-width:480px;
+    margin:0 auto;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:8px auto 0;
+    max-width:300px;
+    color:var(--gold);
+  }
+  .divider .line{
+    height:1px;
+    flex:1;
+    background:linear-gradient(to var(--dir, left), transparent, var(--gold), transparent);
+  }
+  .divider svg{ width:16px; height:16px; flex-shrink:0; opacity:0.85; }
+
+  /* ---------- Layout ---------- */
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 20px 80px;
+  }
+
+  section.card{
+    background:linear-gradient(180deg, var(--card), var(--bg-soft));
+    border:1px solid var(--card-edge);
+    border-radius:18px;
+    padding:32px clamp(20px,5vw,44px);
+    margin-top:34px;
+    box-shadow:0 18px 40px -20px var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  section.card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 100% 0%, rgba(201,163,92,0.06), transparent 55%);
+    pointer-events:none;
+  }
+
+  .section-label{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:"Aref Ruqaa", serif;
+    font-size:23px;
+    color:var(--gold-bright);
+    margin:0 0 22px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--card-edge);
+    width:100%;
+  }
+  .section-label svg{ width:18px; height:18px; color:var(--gold); flex-shrink:0; }
+
+  .salam-block p, .greeting p{
+    font-size:19px;
+    color:var(--cream);
+  }
+
+  .salam-block strong, .greeting strong{
+    font-weight:600;
+    color:var(--gold-bright);
+  }
+
+  p.lede{ font-size:20px; margin-top:0; }
+
+  .laanah-block{
+    background:linear-gradient(180deg, rgba(122,31,31,0.18), rgba(122,31,31,0.04));
+    border:1px solid rgba(168,51,47,0.35);
+    border-radius:14px;
+    padding:22px 24px;
+    margin:18px 0;
+    font-size:18.5px;
+  }
+  .laanah-block .tag{
+    display:block;
+    font-size:13px;
+    color:var(--maroon-bright);
+    letter-spacing:1px;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+
+  .repeat-block{
+    border-right:3px solid var(--gold);
+    padding-right:18px;
+    margin:22px 0;
+  }
+  [dir="rtl"] .repeat-block{ border-right:3px solid var(--gold); border-left:none; padding-right:18px; padding-left:0; }
+  .repeat-block .repeat-tag{
+    display:inline-block;
+    background:rgba(201,163,92,0.14);
+    color:var(--gold-bright);
+    font-size:13px;
+    font-weight:600;
+    padding:4px 12px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+  .repeat-block p{ margin:8px 0 0; font-size:19px; }
+
+  .sajda-block{
+    background:rgba(201,163,92,0.07);
+    border:1px dashed var(--card-edge);
+    border-radius:14px;
+    padding:20px 22px;
+    margin:22px 0;
+  }
+
+  .closing-dua p{
+    font-size:18.5px;
+  }
+
+  /* Thawab / reward section */
+  #thawab .section-label{ color:var(--gold-bright); }
+  .narration p{
+    font-size:18.5px;
+    color:var(--cream);
+  }
+  .promise{
+    background:linear-gradient(135deg, rgba(201,163,92,0.16), rgba(201,163,92,0.04));
+    border:1px solid var(--gold);
+    border-radius:14px;
+    padding:24px 26px;
+    margin:22px 0;
+    text-align:center;
+    font-size:20px;
+    color:var(--gold-bright);
+    font-weight:600;
+    line-height:1.9;
+  }
+  .promise .source{
+    display:block;
+    margin-top:14px;
+    font-size:13px;
+    color:var(--cream-dim);
+    font-weight:400;
+  }
+
+  .footnote{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid var(--card-edge);
+    font-size:14.5px;
+    color:var(--cream-dim);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    text-align:center;
+    padding:40px 20px 60px;
+    color:var(--cream-dim);
+    font-size:14px;
+  }
+  footer .gold-line{
+    width:60px; height:1px;
+    background:var(--gold);
+    margin:0 auto 18px;
+    opacity:0.5;
+  }
+  footer .salawat{
+    font-family:"Aref Ruqaa", serif;
+    font-size:18px;
+    color:var(--gold-bright);
+    margin-bottom:10px;
+  }
+
+  /* ---------- Back to top ---------- */
+  .top-link{
+    position:fixed;
+    left:18px;
+    bottom:18px;
+    background:var(--card);
+    border:1px solid var(--gold);
+    color:var(--gold-bright);
+    width:42px; height:42px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    box-shadow:0 8px 20px -6px var(--shadow);
+    font-size:18px;
+    z-index:40;
+  }
+  .top-link:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:2px; }
+
+  @media (max-width:480px){
+    .hero{ padding:42px 18px 26px; }
+    section.card{ padding:24px 18px; border-radius:14px; }
+    .salam-block p, .greeting p{ font-size:17.5px; }
+    .promise{ font-size:18px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="lantern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2v3M9 5h6l1 4H8l1-4Z"/><path d="M8 9h8l-1 9a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1L8 9Z"/><path d="M10 21h4M12 19v2"/></svg>
+        <span>سديم</span>
+      </div>
+      <nav class="nav-pills" aria-label="فهرس الصفحة">
+        <a href="#salam">السلام</a>
+        <a href="#laan">اللعن والبراءة</a>
+        <a href="#dua-alqama">دعاء علقمة</a>
+        <a href="#thawab">ثواب الزيارة</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">زيارات النبي وآله</p>
+    <h1>زيارة عاشوراء</h1>
+    <p class="sub">السلام والولاء لأبي عبد الله الحسين عليه السلام، والبراءة من قاتليه وظالميه</p>
+    <div class="divider" style="margin-top:22px;">
+      <span class="line"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>
+      <span class="line"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="card greeting" id="salam">
+      <h2 class="section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9Z"/><path d="M9 12h6M12 9v6"/></svg>
+        السلام على أبي عبد الله
+      </h2>
+      <p class="lede"><strong>السَّلامُ عَلَيْكَ يا أَبا عَبْدِ اللهِ، السَّلامُ عَلَيْكَ يابْنَ رَسُولِ الله، السَّلامُ عَلَيْكَ يابْنَ أَمِيرِ المُؤْمِنِينَ وَابْنَ سَيِّدِ الوَصِيِّينَ، السَّلامُ عَلَيْكَ يابْنَ فاطِمَةَ سَيِّدَةِ نِساءِ العالَمِينَ، السَّلامُ عَلَيْكَ ياثارَ الله وَابْنَ ثارِهِ وَالوِتْرَ المَوتُورَ، السَّلامُ عَلَيْكَ وَعَلى الاَرْواحِ الَّتِي حَلَّتْ بِفِنائِكَ عَلَيْكُمْ مِنِّي جَميعاً سَلامُ الله أَبَداً مابَقِيتُ وَبَقِيَ اللَيْلُ وَالنَّهارُ.</strong></p>
+
+      <p>يا أَبا عَبْدِ الله لَقَدْ عَظُمَتِ الرَّزِيَّةُ وَجَلّتْ وَعَظُمَتِ المُصِيبَةُ بِكَ عَلَيْنا وَعَلى جَمِيعِ أَهْلِ الإسْلامِ، وَجَلَّتْ وَعَظُمَتْ مُصِيبَتُكَ فِي السَّماواتِ عَلى جَمِيعِ أَهْلِ السَّماواتِ، فَلَعَنَ الله اُمَّةً أَسَّسَتْ أَساسَ الظُّلْمِ وَالجَوْرِ عَلَيْكُمْ أَهْلَ البَيْتِ، وَلَعَنَ الله اُمَّةً دَفَعَتْكُمْ عَنْ مَقامِكُمْ وَأَزالَتْكُمْ عَنْ مَراتِبكُمُ الَّتِي رَتَّبَكُمُ الله فِيها، وَلَعَنَ الله اُمَّةً قَتَلَتْكُمْ وَلَعَنَ الله المُمَهِّدِينَ لَهُمْ بِالتَّمْكِينِ مِنْ قِتالِكُمْ، بَرِئْتُ إِلى الله وَإِلَيْكُمْ مِنْهُمْ وَمِنْ أَشْياعِهِمْ وَأَتْباعِهِمْ وَأَوْلِيائِهِمْ.</p>
+
+      <p>يا أَبا عَبْدِ الله إِنِّي سِلْمٌ لِمَنْ سالَمَكُمْ وَحَرْبٌ لِمَنْ حارَبَكُمْ إِلى يَوْمِ القِيامَةِ، وَلَعَنَ الله آلَ زِيادٍ وَآلَ مرَوْانٍ وَلَعَنَ الله بَنِي اُمَيَّةَ قاطِبَةً وَلَعَنَ الله ابْنَ مَرْجانَةَ وَلَعَنَ الله عُمَرَ بْنَ سَعْدٍ وَلَعَنَ الله شِمْراً، وَلَعَنَ الله اُمَّةً أَسْرَجَتْ وَأَلجَمَتْ وَتَنَقَّبَتْ لِقِتالِكَ، بِأَبِي أَنْتَ وَاُمِّي لَقَدْ عَظُمَ مُصابِي بِكَ فَأَسْأَلُ الله الَّذِي أَكْرَمَ مَقامَكَ وَأَكْرَمَنِي بك أَنْ يَرْزُقَنِي طَلَبَ ثارِكَ مَعَ إِمامٍ مَنْصُورٍ مِنْ أَهْلِ بَيْتِ مُحَمَّدٍ صَلّى الله عَلَيْهِ وَآلِهِ.</p>
+
+      <p>اللّهُمَّ اجْعَلْنِي عِنْدَكَ وَجِيها بِالحُسَيْنِ عَلَيْهِ السَّلامُ فِي الدُّنْيا وَالآخِرةِ، ياأَبا عَبْدِ الله إِنِّي أَتَقَرَّبُ إِلى الله وَإِلى رَسُولِهِ وَإِلى أَمِيرِ المُؤْمِنِينَ وَإِلى فاطِمَةَ وَإِلى الحَسَنِ وَإِلَيْكَ بِمُوالاتِكَ وَبِالبَرائةِ مِمَّنْ قاتَلَكَ وَنَصَبَ لَكَ الحَرْبَ وَبِالبَرائةِ مِمَّنْ أَسَّسَ أَساسَ الظُّلْمِ وَالجَوْرِ عَلَيْكُمْ، وَأَبْرَأُ إِلى الله وَإِلى رَسُولِهِ مِمَّنْ أَسَّسَ أَساسَ ذلِكَ وَبَنى عَلَيهِ بُنْيانَهُ وَجَرى فِي ظُلْمِهِ وَجَوْرِهِ عَلَيْكُمْ وَعَلى أَشْياعِكُمْ، بَرِئْتُ إِلى الله وَإِلَيْكُمْ مِنْهُمْ وَأَتَقَرَّبُ إِلى الله ثُمَّ إِلَيْكُمْ بِمُوالاتِكُمْ وَمُوالاةِ وَلِيِّكُمْ وَالبَرائةِ مِنْ أَعْدائِكُمْ وَالنَّاصِبِينَ لَكُمْ الحَرْبَ وَبِالبَرائةِ مِنْ أَشْياعِهِمْ وَأَتْباعِهِمْ.</p>
+
+      <p>إِنِّي سِلْمٌ لِمَنْ سالَمَكُمْ وَحَرْبٌ لِمَنْ حارَبَكُمْ وَوَلِيُّ لِمَنْ وَالاكُمْ وَعَدُوٌ لِمَنْ عاداكُمْ، فَأَسْأَلُ الله الَّذِي أَكْرَمَنِي بِمَعْرِفَتِكُمْ وَمَعْرِفَةِ أَوْلِيائِكُمْ وَرَزَقَنِي البَرائةِ مِنْ أَعْدائِكُمْ أَنْ يَجْعَلَنِي مَعَكُمْ فِي الدُّنْيا وَالآخِرةِ وَأَنْ يُثَبِّتَ لِي عِنْدَكُمْ قَدَمَ صِدْقٍ فِي الدُّنْيا وَالآخِرَةِ، وَأَسْأَلُهُ أَنْ يُبَلِّغَنِي المَقامَ المَحْمُودَ لَكُمْ عِنْدَ الله وَأَنْ يَرْزُقَنِي طَلَبَ ثارِي مَعَ إِمامِ هُدىً ظاهِرٍ ناطِقٍ بِالحَقِّ مِنْكُمْ، وَأَسْأَلُ الله بِحَقِّكُمْ وَبِالَّشْأنِ الَّذِي لَكُمْ عِنْدَهُ أَنْ يُعْطِيَنِي بِمُصابِي بِكُمْ أَفْضَلَ مايُعْطِي مُصاباً بِمُصِيبَتِهِ، مُصِيبَةً ماأَعْظَمَها وَأَعْظَمَ رَزِيَّتَها فِي الإسْلامِ وَفِي جَمِيعِ السَّماواتِ وَالأَرْضِ!</p>
+
+      <p>اللّهُمَّ اجْعَلْنِي فِي مَقامِي هذا مِمَّنْ تَنالَهُ مِنْكَ صَلَواتٌ وَرَحْمَةٌ وَمَغْفِرَهٌ، اللّهُمَّ اجْعَلْ مَحْيايَ مَحْيا مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَمَماتِي مَماتَ مُحَمَّدٍ وَآلِ مُحَمَّدٍ، اللّهُمَّ إِنَّ هذا يَوْمٌ تَبَرَّكَتْ بِهِ بَنُو اُمَيَّةَ وَابْنُ آكِلَةِ الاَكْبادِ اللَّعِينُ ابْنُ اللَّعِينِ عَلى لِسانِكَ وَلِسانِ نَبِيِّكَ صَلّى الله عَلَيهِ وَآلِهِ فِي كُلِّ مَوْطِنٍ وَمَوْقِفٍ وَقَفَ فِيهِ نَبِيُّكَ صَلّى الله عَلَيهِ وَآلِهِ.</p>
+
+      <div class="laanah-block">
+        <span class="tag">لعن</span>
+        اللّهُمَّ العَنْ أَبا سُفيانَ وَمُعاوِيَةَ وَيَزِيدَ بْنَ مُعاوِيَةَ عَلَيْهِمْ مِنْكَ اللَّعْنَةُ أَبَدَ الابِدِينَ، وَهذا يَوْمٌ فَرِحَتْ بِهِ آلُ زِيادٍ وَآلُ مَرْوانَ بِقَتْلِهِمُ الحُسَيْنَ صَلَواتُ الله عَلَيْهِ، اللّهُمَّ فَضاعِفْ عَلَيْهِمْ اللَّعْنَ مِنْكَ وَالعَذابَ الاليم، اللّهُمَّ إِنِّي أَتَقَرَّبُ إِلَيْكَ فِي هذا اليَوْمِ وَفِي مَوْقِفِي هذا وَأَيامِ حَياتِي بِالبَرائَةِ مِنْهُمْ وَاللَّعْنَةِ عَلَيْهِمْ وَبِالمُوالاةِ لِنَبِيِّكَ وَآلِ نَبِيِّكَ عَلَيهِ وَعلَيْهِمُ السَّلام.
+      </div>
+    </section>
+
+    <section class="card" id="laan">
+      <h2 class="section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+        اللعن المكرر والبراءة
+      </h2>
+
+      <div class="repeat-block">
+        <span class="repeat-tag">تُقال مائة مرّة</span>
+        <p>اللّهُمَّ ٱلْعَنْ أَوَّلَ ظَالِمٍ ظَلَمَ حَقَّ مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَآخِرَ تَابِعٍ لَهُ عَلَىٰ ذَلِكَ، أَللّهُمَّ ٱلْعَنِ الْعُصَابَةَ ٱلَّتِي جَاهَدَتِ الْحُسَيْنَ عَلَيْهِ ٱلسَّلاَمُ وَشَايَعَتْ وَبَايَعَتْ وَتَابَعَتْ عَلَىٰ قَتْلِهِ، أَللّهُمَّ ٱلْعَنْهُمْ جَمِيعاً.</p>
+      </div>
+
+      <div class="repeat-block">
+        <span class="repeat-tag">تُقال مائة مرّة</span>
+        <p>ٱلسَّلاَمُ عَلَيْكَ يَا أَبَا عَبْدِ اللهِ وَعَلَىٰ ٱلأَرْوَاحِ ٱلَّتِي حَلَّتْ بِفِنَائِكَ عَلَيْكَ مِنِّي سَلاَمُ اللهِ أَبَداً مَا بَقِيتُ وَبَقِيَ ٱللَّيْلُ وَٱلنَّهَارُ وَلاَ جَعَلَهُ اللهُ آخِرَ الْعَهْدِ مِنِّي لِزِيَارَتِكُمْ، ٱلسَّلاَمُ عَلَىٰ الْحُسَيْنِ وَعَلَىٰ عَلِيِّ بْنِ الْحُسَيْنِ وَعَلَىٰ أَوْلاَدِ الْحُسَيْنِ وَعَلَىٰ أَصْحَابِ الْحُسَيْنِ.</p>
+      </div>
+
+      <div class="repeat-block" style="border-color:var(--maroon-bright);">
+        <span class="repeat-tag" style="background:rgba(168,51,47,0.16); color:var(--maroon-bright);">ثم تقول</span>
+        <p>اللّهُمَّ خُصَّ أَنْتَ أَوَّلَ ظَالِمٍ بِٱللَّعْنِ مِنِّي وَٱبْدَأْ بِهِ أَوَّلاً ثُمَّ (ٱلْعَنِ) ٱلثَّانِي وَٱلثَّالِثَ وَٱلرَّابِعَ أَللّهُمَّ الْعَنْ يَزِيدَ خَامِساً وَٱلْعَنْ عُبَيْدَ اللهِ بْنَ زِيَادٍ وَٱبْنَ مَرْجَانَةَ وَعُمَرَ بْنَ سَعْدٍ وَشِمْراً وَآلَ أَبِي سُفْيَانَ وَآلَ زِيَادٍ وَآلَ مَرْوَانَ إِلَىٰ يَوْمِ الْقِيَامَةِ.</p>
+      </div>
+
+      <div class="sajda-block">
+        <span class="repeat-tag">ثم تَسْجُدَ وَتَقُول</span>
+        <p style="margin-top:10px;">اللّهُمَّ لَكَ الْحَمْدُ حَمْدَ ٱلشَّاكِرِينَ لَكَ عَلَىٰ مُصَابِهِمْ اَلْحَمْدُ للهِ عَلَىٰ عَظِيمِ رَزِيَّتِي اللّهُمَّ ٱرْزُقْنِي شَفَاعَةَ الْحُسَيْنِ يَوْمَ الْوُرُودِ وَثَبِّتْ لِي قَدَمَ صِدْقٍ عِنْدَكَ مَعَ الْحُسَيْنِ وَأَصْحَابِ الْحُسَيْنِ ٱلَّذِينَ بَذَلُوا مُهَجَهُمْ دُونَ الْحُسَيْنِ عَلَيْهِ ٱلسَّلاَمُ.</p>
+      </div>
+    </section>
+
+    <section class="card" id="dua-alqama">
+      <h2 class="section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        دعاء علقمة
+      </h2>
+      <p class="footnote" style="border-top:none; padding-top:0; margin-top:0;">يُقرأ بعد زيارة عاشوراء</p>
+
+      <p>يا اللهُ يا اللهُ يا اللهُ، يا مُجيب دعوة المُضطَّرين، يا كاشف كُرب المكرُوبين، يا غياث المُستغيثين، يا صريخ المُستصرخين، يا من هُو أقربُ إليَّ من حبل الوريد، يا من يحُولُ بين المرء وقلبه، ويا من هُو بالمنظر الاعلى، وبالاُفُق المُبين، ويا من هُو الرَّحمنُ الرَّحيمُ على العرش استوى، ويا من يعلمُ خائِنة الاعيُن وما تُخفي الصُّدُورُ، ويا من لأ يخفى عليه خافية، يا من لأ تشتبهُ عليه الاصواتُ، ويا من لاتُغلِّطُهُ الحاجاتُ، ويا من لأ يُبرمُهُ إلحاحُ المُلحِّين، ويا مُدرك كُلِّ فوت، ويا جامع كُلِّ شمل، ويا بارئَ النُّفُوس بعد الموت، يا من هُو كُلَّ يوم في شأْن، يا قاضي الحاجات، يا مُنفِّس الكُرُبات، يا مُعطي السُّؤلات، يا وليَّ الرَّغبات، يا كافي المُهمَّات، يا من يكفي من كُلِّ شيء ولا يكفي منهُ شي في السَّموات والارض، أَسأَلُك بحقِّ مُحمَّد خاتم النبيين وعليٍّ أمير المُؤمنين، وبحقّ فاطمة بنت نبيِّك، وبحقِّ الحسن والحُسين.</p>
+
+      <p>فإنِّي بهم أتوجَّهُ إليك في مقامي هذا، وبهم أتوسَّلُ، وبهم أتشفَّعُ إليك، وبحقِّهم أَسأَلُك واُقسمُ وأعزمُ عليك، وبالشَّأْن الَّذي لهُم عندك وبالقدر الّذي لهُم عندك، وبالَّذي فضَّلتهُم على العالمين، وباسمك الّذي جعلتهُ عندهُم، وبه خصصتهُم دُون العالمين، وبه أبنتهُم وأَبنت فضلهُم من فضل العالمين حتَّى فاق فضلُهُم فضل العالمين جميعا أسألُك أن تُصلِّي على مُحمَّد وآل مُحمَّد وأن تكشف عنِّي غمِّي وهمِّي وكربي، وتكفيني المُهمَّ من اُمُوري، وتقضي عنِّي ديني، وتُجيرني من الفقر، وتجيرني من الفاقة، وتُغنيني عن المسأَلة إلى المخلُوقين، وتكفيني همَّ من أخافُ همَّهُ، وجور من أَخافُ جوره، وعُسر من أخافُ عُسرهُ، وحُزُونة من أخافُ حُزُونتهُ، وشرَّ من أخافُ شرَّهُ، ومكر من أخافُ مكرهُ، وبغي من أخافُ بغيهُ، وسُلطان من أخافُ سُلطانهُ، وكيد من أخافُ كيدهُ، ومقدُرة من أخافُ مقدُرته عليَّ، وترُدَّ عنِّي كيد الكيدة، ومكر المكرة.</p>
+
+      <p>اللهُمَّ من أرادني فأردهُ، ومن كادني فكدهُ، واصرفُ عنِّي كيدهُ ومكرهُ وبأْسهُ وأمانيَّهُ، وامنعهُ عنِّي كيف شئْت، وأنّّى شئْت. اللهُمَّ اشغلهُ عنِّي بفقر لا تجبُرُهُ، وببلاء لا تستُرُهُ، وبفاقة لا تسُدَّها، وبسُقم لا تُعافيه، وذُلٍّ لا تُعزُّهُ، وبمسكنة لا تجبُرُها. اللهُمَّ اضرب بالذُلِّ نصب عينيه، وادخل عليه الفقر في منزله، والعلَّة والسَّقم في بدنه، حتَّى تشغلهُ عنِّي بشُغل شاغل لا فراغ لهُ، وأنسه ذكري كما أنسيتهُ ذكرك، وخُذ عنِّي بسمعه وبصره ولسانه ويده ورجله وقلبه وجميع جوارحه، وأدخل عليه في جميع ذلك السُّقم، ولا تشفه حتَّى تجعل ذلك لهُ شُغلا شاغلا به عنِّي وعن ذكري واكفني يا كافي ما لا يكفي سواك فإنَّك الكافي لا كافي سواك، ومُفرِّج لا مُفرِّج سواك، ومُغيث لا مُغيث سواك، وجار لا جار سواك، خاب من كان جارُهُ سواك، ومُغيثُهُ سواك، ومفزعُهُ إلى سواك، ومهربُهُ إلى سواك، وملجأُهُ إلى غيرك، ومنجاهُ من مخلُوق غيرك، فأنت ثقتي ورجائِي ومفزعي ومهربي وملجاي ومنجاي، فبك أستفتحُ، وبك أستنجحُ، وبمُحمَّد وآل مُحمَّد أَتوجَّهُ إليك وأتوسَّلُ وأتشفَّعُ، فأَسأَلُك يا اللهُ يا اللهُ يا اللهُ، فلك الحمدُ، ولك الشُّكرُ، وإليك المُشتكى وأنت المُستعانُ، فأسألُك يا اللهُ يا اللهُ يا اللهُ، بحقِّ مُحمَّد وآل مُحمَّد أن تُصلِّي على مُحمَّد وآل مُحمَّد وأَن تكشف عنِّي غمِّي وهمِّي وكربي في مقامي هذا كما كشفت عن نبيِّك همَّهُ وغمَّهُ وكربهُ، وكفيتهُ هول عدُوِّه، فاكشف عنِّي كما كشفت عنهُ، وفرِّج عنِّي كما فرَّجت عنهُ، واكفني كما كفيتهُ واصرف عنّي هول ما أخافُ هولهُ ومؤُونة ما أخافُ مؤُونتهُ، وهمَّ ما أخافُ همَّهُ بلا مؤُونة على نفسي من ذلك، واصرفني بقضاء حوائِجي، وكفاية ما أهمَّني همُّهُ من أمر آخرتي ودُنياي.</p>
+
+      <p>يا أمير المُؤْمنين ويا أبا عبد الله، عليكُما منِّي سلامُ الله أبدا ما بقي الليلُ والنَّهارُ، ولا جعلهُ اللهُ آخر العهد من زيارتكُما ولا فرَّق اللهُ بيني وبينكُما.</p>
+
+      <div class="closing-dua">
+        <p>اللهُمَّ أحيني حياة مُحمَّد صلّى الله عليه وآله وذُرِّيَّته، وأمتني مماتهُم، وتوفَّني على ملَّتهم، واحشُرني في زُمرتهم، ولا تُفرِّق بيني وبينهُم طرفة عين أبدا في الدُّنيا والاخرة.</p>
+      </div>
+    </section>
+
+    <section class="card" id="thawab">
+      <h2 class="section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27Z"/></svg>
+        ثواب زيارة عاشوراء
+      </h2>
+
+      <div class="narration">
+        <p>روى محمّد بن إسماعيل بن بزيع، عن صالح بن عقبة، عن أبيه، عن الباقر عليه السلام قال: من زار الحسين بن عليّ عليهما السلام في يوم عاشوراء من المحرّم يظل عنده باكياً لقي الله عزّ وجل يوم يلقاه بثواب ألفي حجّة وألفي عُمرة وألفي غزوة، كثواب من حجّ واعتمر وغزا مع رسُول الله صلى الله عليه وآله وسلم ومع الأئمّة الرّاشدين.</p>
+
+        <p>قال: قلت: جعلت فداك فما لمن كان في بعيد البلاد وأقاصيها ولم يمكنه المسير اليه في ذلك اليوم؟ قال: إذا كان كذلك برز إلى الصّحراء أو صعد سطحاً مرتفعاً في داره وأومأ إليه بالسّلام واجتهد في الدّعاء على قاتليه وصلّى من بُعد ركعتين وليكن ذلك في صدر النّهار قبل أن تزُول الشّمس ثمّ ليندب الحسين عليه السلام ويبكيه ويأمر من في داره ممّن لا يتّقيه بالبكاء عليه، ويقم في داره المُصيبة بإظهار الجزع عليه وليعزّ فيها بعضهم بعضاً بمصابهم بالحسين عليه السلام وأنا الضّامن لهم إذا فعلوا ذلك جميع ذلك.</p>
+
+        <p>قلت: جعلت فداك أنت الضّامن ذلك لهم والزّعيم؟ قال: أنا الضّامن وأنا الزّعيم لمن فعل ذلك. قلت: فكيف يعزّي بعضنا بعضاً؟ قال: تقولون:</p>
+      </div>
+
+      <div class="promise">
+        أَعْظَمَ اللهُ أُجُورَنَا بِمُصَابِنَا بِالْحُسَيْنِ عَلَيْهِ ٱلسَّلاَمُ وَجَعَلَنَا وَإِيَّاكُمْ مِنَ ٱلطَّالِبِينَ بِثَأْرِهِ مَعَ وَلِيِّهِ ٱلإِمَامِ الْمَهْدِيِّ مِنْ آلِ مُحَمَّدٍ عَلَيْهِمُ ٱلسَّلاَم
+      </div>
+
+      <div class="narration">
+        <p>وإن استطعت أن لا تخرج في يومك في حاجة فافعل فإنّه يوم نحس لا يقضي فيه حاجة مؤمن وإن قضيت لم يبارك له فيما ادّخر ولم يبارك له في أهله، فإذا فعلوا ذلك كتب الله لهم ثواب ألف حجّة وألف عمرة وألف غزوة كلّها مع رسول الله صلى الله عليه وآله وسلم، وكان له أجر وثواب مُصيبة كُلّ نبيّ ورسُول ووصيّ وصدّيق وشهيد مات أو قُتل منذ خلق الله الدّنيا إلى أن تقُوم السّاعة.</p>
+
+        <p>قال صالح بن عقبة وسيف بن عميرة: قال علقمة بن محمّد الحضرمي: قلت للباقر صلوات الله وسلامه عليه: علّمني دعاءً أدعو به في ذلك اليوم إذا أنا زُرته من قُرب ودعاءاً أدعو به إذا لم أزره من قُرب وأومأت من بُعد البلاد ومن داري بالسّلام إليه. فقال لي: يا علقمة إذا أنت صلّيت الرّكعتين بعد أن تؤمي إليه بالسّلام فقل بعد الإيماء إليه من بعد التّكبير هذا القول (أي الزّيارة الآتية)</p>
+
+        <p style="color:var(--gold-bright);">فإنّك إذا قُلت ذلك فقد دعوت بما يدعُو به زوّاره من الملائكة وكتب الله لك مائة ألف ألف درجة وكنت كمن استشهدوا معه تشاركهم في درجاتهم، وما عرفت إلاّ في زُمرة الشّهداء الّذين استشهدوا معه وكتب لك ثواب زيارة كلّ نبيّ وكُلّ رسُول وزيارة كلّ من زار الحسين عليه السلام منذ يوم قُتل سلام الله عليه وعلى أهل بيته.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="gold-line"></div>
+    <p class="salawat">اللهم صل على محمد وآل محمد وعجل فرجهم</p>
+    <p> موقع روايات الشيعة</p>
+  </footer>
+
+  <a href="#" class="top-link" aria-label="العودة إلى الأعلى">↑</a>
+
+</body>
+</html>
